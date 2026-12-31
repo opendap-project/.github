@@ -24,3 +24,11 @@ repos:
       - id: no-stray-files
       - id: docs-check
       - id: requirement-ids
+  - repo: local
+    hooks:
+      - id: generated-current
+        name: Profile, contributor guide and concept art match the workspace (odw sync --check)
+        entry: odw sync --check --repo public/.github
+        language: system
+        pass_filenames: false
+        always_run: true
